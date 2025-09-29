@@ -1,0 +1,525 @@
+/* AdminDashboard.css */
+
+/* CSS Variables for consistent theming */
+:root {
+  --primary-color: #6366f1;
+  --primary-dark: #4f46e5;
+  --primary-light: #818cf8;
+  --secondary-color: #f59e0b;
+  --success-color: #10b981;
+  --warning-color: #f59e0b;
+  --error-color: #ef4444;
+  --info-color: #3b82f6;
+  --dark-color: #1f2937;
+  --light-color: #f8fafc;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-600: #4b5563;
+  --gray-800: #1f2937;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --border-radius: 12px;
+  --border-radius-lg: 16px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global Styles */
+.admin-dashboard {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Floating Animation Elements */
+.floating-bike,
+.floating-lock,
+.floating-shield {
+  position: fixed;
+  font-size: 2rem;
+  opacity: 0.1;
+  z-index: 0;
+  animation: float 6s ease-in-out infinite;
+}
+
+.floating-bike {
+  top: 10%;
+  right: 5%;
+  animation-delay: 0s;
+}
+
+.floating-lock {
+  top: 60%;
+  left: 3%;
+  animation-delay: 2s;
+}
+
+.floating-shield {
+  bottom: 10%;
+  right: 10%;
+  animation-delay: 4s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+/* Header Styles */
+.dashboard-header {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-lg);
+}
+
+.dashboard-header .MuiToolbar-root {
+  min-height: 80px;
+}
+
+/* Welcome Section */
+.welcome-section {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--border-radius-lg);
+  padding: 2rem !important;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--success-color));
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+.welcome-title {
+  background: linear-gradient(135deg, var(--dark-color) 0%, var(--primary-color) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800 !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.welcome-subtitle {
+  color: var(--gray-600) !important;
+  font-weight: 500 !important;
+}
+
+.avatar {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+  border: 4px solid white;
+}
+
+/* Statistics Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.metric-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.5s;
+}
+
+.metric-card:hover::before {
+  left: 100%;
+}
+
+.metric-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+}
+
+.metric-value {
+  font-size: 2.5rem !important;
+  font-weight: 800 !important;
+  background: linear-gradient(135deg, var(--dark-color) 0%, var(--primary-color) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1 !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.metric-label {
+  color: var(--gray-600) !important;
+  font-weight: 600 !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.stat-icon {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  border-radius: 12px;
+  padding: 12px;
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+/* Active Rides specific styling */
+.metric-card:nth-child(4) .stat-icon {
+  background: linear-gradient(135deg, var(--info-color) 0%, #60a5fa 100%) !important;
+}
+
+.metric-card:nth-child(4):hover {
+  border-color: var(--info-color);
+}
+
+/* Main Dashboard Card */
+.dashboard-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.85) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+}
+
+.dashboard-tabs {
+  background: linear-gradient(135deg, var(--gray-100) 0%, var(--gray-200) 100%);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.dashboard-tabs .MuiTab-root {
+  font-weight: 600;
+  text-transform: none;
+  font-size: 0.95rem;
+  min-height: 60px;
+  color: var(--gray-600);
+  transition: var(--transition);
+}
+
+.dashboard-tabs .MuiTab-root.Mui-selected {
+  color: var(--primary-color);
+}
+
+.dashboard-tabs .MuiTabs-indicator {
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+}
+
+/* Table Styles */
+.dashboard-table {
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: white;
+}
+
+.dashboard-table .MuiTableHead-root {
+  background: linear-gradient(135deg, var(--gray-100) 0%, var(--gray-200) 100%);
+}
+
+.dashboard-table .MuiTableRow-head {
+  border-bottom: 2px solid var(--primary-color);
+}
+
+.dashboard-table .MuiTableCell-head {
+  font-weight: 700 !important;
+  color: var(--dark-color) !important;
+  font-size: 0.9rem;
+  padding: 16px;
+}
+
+.dashboard-table .MuiTableCell-body {
+  padding: 16px;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.dashboard-table .MuiTableRow-root {
+  transition: var(--transition);
+}
+
+.dashboard-table .MuiTableRow-root:hover {
+  background-color: var(--gray-100);
+  transform: scale(1.01);
+}
+
+/* Status Chips */
+.status-pending-approval {
+  background: linear-gradient(135deg, var(--warning-color) 0%, #fbbf24 100%) !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+.status-online {
+  background: linear-gradient(135deg, var(--success-color) 0%, #34d399 100%) !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+.status-offline {
+  background: linear-gradient(135deg, var(--error-color) 0%, #f87171 100%) !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+/* Action Buttons */
+.action-button {
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  padding: 8px 16px !important;
+  transition: var(--transition) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.action-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md) !important;
+}
+
+.action-button.reject {
+  background: linear-gradient(135deg, var(--error-color) 0%, #f87171 100%) !important;
+}
+
+/* Card Components */
+.card-header {
+  background: linear-gradient(135deg, var(--gray-100) 0%, var(--gray-200) 100%);
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.card-content {
+  padding: 1.5rem !important;
+}
+
+.stat-box {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.stat-title {
+  color: var(--gray-600) !important;
+  font-weight: 600 !important;
+  margin-bottom: 1rem !important;
+}
+
+.stat-number {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800 !important;
+}
+
+/* Dialog Styles */
+.MuiDialog-paper {
+  border-radius: var(--border-radius-lg) !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%) !important;
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-xl) !important;
+}
+
+/* Progress Bars */
+.MuiLinearProgress-root {
+  border-radius: 10px !important;
+  height: 8px !important;
+}
+
+.MuiLinearProgress-bar {
+  border-radius: 10px !important;
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.6s ease-out;
+}
+
+.slide-in-up {
+  animation: slideInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .welcome-section {
+    padding: 1.5rem !important;
+  }
+  
+  .metric-value {
+    font-size: 2rem !important;
+  }
+  
+  .dashboard-table {
+    font-size: 0.8rem;
+  }
+  
+  .floating-bike,
+  .floating-lock,
+  .floating-shield {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header .MuiToolbar-root {
+    min-height: 60px;
+  }
+  
+  .welcome-title {
+    font-size: 1.75rem !important;
+  }
+  
+  .dashboard-tabs .MuiTab-root {
+    min-height: 48px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gray-100);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, #4338ca 100%);
+}
+
+/* Loading States */
+.MuiLinearProgress-root {
+  background-color: var(--gray-200) !important;
+}
+
+.MuiLinearProgress-bar {
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)) !important;
+}
+
+/* Alert Styling */
+.MuiAlert-root {
+  border-radius: var(--border-radius) !important;
+  backdrop-filter: blur(10px);
+}
+
+.MuiAlert-standardSuccess {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%) !important;
+  border: 1px solid rgba(16, 185, 129, 0.2) !important;
+}
+
+.MuiAlert-standardError {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.05) 100%) !important;
+  border: 1px solid rgba(239, 68, 68, 0.2) !important;
+}
+
+.MuiAlert-standardWarning {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%) !important;
+  border: 1px solid rgba(245, 158, 11, 0.2) !important;
+}
+
+/* Bike Photo Status Chips */
+.MuiChip-colorDefault {
+  background: linear-gradient(135deg, var(--gray-300) 0%, var(--gray-400) 100%) !important;
+  color: var(--gray-700) !important;
+}
+
+.MuiChip-colorWarning {
+  background: linear-gradient(135deg, var(--warning-color) 0%, #fbbf24 100%) !important;
+  color: white !important;
+}
+
+.MuiChip-colorSuccess {
+  background: linear-gradient(135deg, var(--success-color) 0%, #34d399 100%) !important;
+  color: white !important;
+}

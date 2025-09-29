@@ -1,0 +1,74 @@
+/* UserDashboard.css - Clean & Practical */
+
+.user-dashboard {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+/* Header */
+.dashboard-header {
+  background-color: #1976d2 !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Cards */
+.welcome-card,
+.dashboard-card,
+.profile-card,
+.stats-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-bottom: 16px;
+}
+
+.welcome-card {
+  background: linear-gradient(135deg, #1976d2, #1565c0);
+  color: white;
+}
+
+/* Profile */
+.profile-avatar {
+  width: 60px;
+  height: 60px;
+  background-color: #1976d2;
+}
+
+/* Buttons */
+.MuiButton-contained {
+  border-radius: 6px;
+  text-transform: none;
+  font-weight: 500;
+}
+
+/* Status colors */
+.status-requested { color: #ed6c02; }
+.status-accepted { color: #0288d1; }
+.status-ongoing { color: #7b1fa2; }
+.status-completed { color: #2e7d32; }
+.status-cancelled { color: #d32f2f; }
+
+/* Map */
+.map-container {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+}
+
+/* Loading */
+.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .user-dashboard {
+    padding: 8px;
+  }
+  
+  .welcome-card,
+  .dashboard-card {
+    margin-bottom: 12px;
+  }
+}

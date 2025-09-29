@@ -1,0 +1,127 @@
+/* Login.css - Simple, Neat, and Professional Theme */
+
+/* --- Color Palette Variables --- */
+:root {
+  --primary-color: #4a148c; /* Deep Purple */
+  --secondary-color: #6a1b9a; /* Medium Purple for hover */
+  --background-color: #e3f2fd; /* Light Blue/Sky Blue - Clean and Calming */
+  --card-light: #ffffff; /* Pure white card */
+  --text-dark: #333333; /* Dark gray for main text */
+  --border-light: #e0e0e0; /* Subtle border/divider color */
+}
+
+/* ----------------------------------------------------------------- */
+/* --- GLOBAL AND BACKGROUND STYLING --- */
+/* ----------------------------------------------------------------- */
+
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  /* --- The simple new background color --- */
+  background-color: var(--background-color); 
+  /* -------------------------------------- */
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* --- Card Styling: The Clean Panel --- */
+
+.auth-card {
+  padding: 45px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  background-color: var(--card-light);
+  color: var(--text-dark);
+  border-radius: 10px;
+  /* Clean, professional shadow for lift */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  /* Simple entrance animation */
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-title {
+  color: var(--primary-color) !important;
+  margin-bottom: 30px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.8px;
+  /* Simple divider for neatness */
+  border-bottom: 2px solid var(--primary-color);
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+/* --- Input Field Styling --- */
+
+.login-form .MuiInputLabel-root.Mui-focused {
+  color: var(--primary-color) !important;
+}
+
+.login-form .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: var(--secondary-color) !important;
+}
+
+.login-form .MuiInputBase-input {
+  color: black !important;
+}
+
+/* --- Button Styling: The Focus Element --- */
+
+.login-button {
+  padding: 12px 0 !important;
+  font-weight: 600 !important;
+  letter-spacing: 1px !important;
+  background-color: var(--primary-color) !important;
+  color: white !important;
+  border-radius: 6px !important;
+  transition: background-color 0.3s ease, transform 0.1s ease !important;
+}
+
+.login-button:hover {
+  background-color: var(--secondary-color) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Floating Elements (Subtle) --- */
+
+.floating-bike,
+.floating-lock,
+.floating-shield {
+  position: absolute;
+  font-size: 3rem;
+  opacity: 0.1; 
+  pointer-events: none;
+  color: var(--primary-color);
+  animation: float 10s ease-in-out infinite;
+}
+
+/* Animation */
+@keyframes float {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(5px, -5px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* --- Responsive Adjustments --- */
+
+@media (max-width: 600px) {
+  .floating-bike,
+  .floating-lock,
+  .floating-shield {
+    display: none;
+  }
+}

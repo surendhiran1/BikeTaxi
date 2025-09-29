@@ -1,0 +1,281 @@
+/* --- General Page and Card Styling (Glassmorphism) --- */
+
+/* Basic background for the sign-up page: A blurred, colorful environment */
+.signup-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  /* Blurred Urban Motion for Bike Taxi Theme */
+  background: url('https://images.unsplash.com/photo-1549467651-7f858c9f52f4?q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=1920&h=1080&blur=3') fixed center;
+  background-size: cover;
+  padding: 20px;
+  position: relative; /* Needed for the dark overlay */
+}
+
+/* Dark overlay for better text contrast */
+.signup-page::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.2); /* 20% dark overlay */
+  z-index: 0;
+}
+
+/* Styling for the main sign-up container/card: The Glass Effect */
+.signup-card {
+  background: rgba(255, 255, 255, 0.2); /* Semi-transparent white */
+  backdrop-filter: blur(10px); /* The key Glassmorphism effect */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Light border */
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37); /* Vibrant shadow */
+  width: 100%;
+  max-width: 500px;
+  box-sizing: border-box;
+  color: #333;
+  z-index: 1; /* Ensures card is above overlay */
+}
+
+.signup-title {
+  text-align: center;
+  color: #007bff; /* A clean blue primary color */
+  margin-bottom: 25px !important;
+  font-weight: 800 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Material UI TextField Overrides for contrast */
+.MuiTextField-root label {
+  color: rgba(0, 0, 0, 0.7) !important;
+}
+.MuiInputBase-root:after {
+  border-bottom-color: #007bff !important; /* Blue active underline */
+}
+
+/* --- Step Indicator Styling --- */
+
+.step-indicator {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 0 10px;
+  position: relative;
+}
+
+/* Connecting Line */
+.step-indicator::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 35px;
+  right: 35px;
+  height: 3px;
+  background: rgba(0, 123, 255, 0.2);
+  z-index: 0;
+  transform: translateY(-50%);
+}
+
+.step {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.6);
+  color: #6c757d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 16px;
+  transition: all 0.4s ease-in-out;
+  position: relative;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  z-index: 1;
+}
+
+.step.active {
+  background-color: #007bff; /* Primary blue */
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(0, 123, 255, 0.6);
+}
+
+.step.completed {
+  background-color: #28a745; /* Green for completion */
+  color: #ffffff;
+}
+
+/* --- Role Selection (Step 2) Styling --- */
+
+.role-selection {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.role-card {
+  padding: 20px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.role-card:hover {
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+  transform: translateY(-3px);
+}
+
+.role-card.selected {
+  border: 2px solid #007bff;
+  background: rgba(0, 123, 255, 0.2); /* Light blue transparent */
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.3);
+}
+
+.role-icon {
+  font-size: 35px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+/* --- File Upload (Step 4) Styling --- */
+
+.file-upload label {
+  display: flex;
+  align-items: center;
+  padding: 18px;
+  border: 2px dashed #007bff; /* Primary blue dashed border */
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+  background: rgba(255, 255, 255, 0.6);
+  margin-bottom: 15px;
+}
+
+.file-upload label:hover {
+  background: rgba(0, 123, 255, 0.1);
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* Style when a file has been selected/uploaded */
+.file-upload label.uploaded {
+  border-color: #28a745; /* Green border when file is present */
+  background: rgba(40, 167, 69, 0.1); /* Light green tint */
+}
+
+
+.upload-icon {
+  font-size: 24px;
+  margin-right: 15px;
+  color: #007bff;
+}
+
+.upload-text {
+  font-weight: 700;
+  color: #333;
+}
+
+.upload-subtext {
+  font-size: 11px;
+  color: #6c757d;
+  margin-left: auto;
+  text-align: right;
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- Button Group Styling --- */
+
+.button-group {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  gap: 15px;
+}
+
+.signup-button {
+  background-color: #007bff !important;
+  color: white !important;
+  flex-grow: 1;
+  padding: 12px 20px !important;
+  font-weight: 700 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.4) !important;
+}
+
+.signup-button:hover {
+  background-color: #0056b3 !important;
+  box-shadow: 0 6px 15px rgba(0, 123, 255, 0.6) !important;
+}
+
+.signup-button:disabled {
+  background-color: #adb5bd !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+}
+
+.back-button {
+  background-color: rgba(255, 255, 255, 0.7) !important;
+  color: #6c757d !important;
+  border: 1px solid #ced4da !important;
+  padding: 12px 20px !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  flex-basis: 120px;
+}
+
+.back-button:hover {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* --- Media Queries for Responsiveness --- */
+
+@media (max-width: 600px) {
+  .signup-card {
+    margin: 10px;
+    padding: 25px;
+  }
+
+  .button-group {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .signup-button, .back-button {
+    width: 100%;
+  }
+
+  .role-selection {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Adjust file upload layout for mobile */
+  .file-upload label {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .upload-icon {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 5px;
+  }
+  
+  .upload-subtext {
+    margin-left: 0;
+    width: 100%;
+    text-align: center;
+    margin-top: 5px;
+  }
+}

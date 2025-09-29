@@ -1,0 +1,358 @@
+:root {
+  --primary-color: #007bff; 
+  --secondary-color: #28a745; 
+  --accent-color: #ffc107;
+  --background-light: #f8f9fa; 
+  --card-background: #ffffff;
+  --text-primary: #343a40;
+  --text-secondary: #6c757d;
+  --border-color: #e9ecef;
+  --shadow-subtle: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  --shadow-medium: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  --error-color: #dc3545;
+}
+
+.driver-dashboard {
+  min-height: 100vh;
+  background-color: var(--background-light);
+  font-family: 'Roboto', sans-serif; 
+}
+.MuiContainer-root {
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+}
+
+.driver-header {
+  background-color: var(--card-background) !important;
+  color: var(--text-primary) !important;
+  border-bottom: 3px solid var(--primary-color) !important; /* Bold under-line */
+  box-shadow: var(--shadow-subtle) !important;
+}
+
+.status-toggle-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 25px;
+  background-color: var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.status-toggle-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.MuiSwitch-root .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+  background-color: var(--secondary-color) !important;
+  opacity: 1 !important;
+}
+
+.status-banner {
+  display: flex;
+  align-items: center;
+  padding: 25px;
+  margin-bottom: 30px;
+  border-radius: 15px;
+  box-shadow: var(--shadow-medium);
+  transition: all 0.5s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.status-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+  opacity: 0.8;
+}
+
+.status-banner.online {
+  background: linear-gradient(135deg, #d4edda, #c3e6cb); /* Soft green gradient */
+  color: #155724;
+}
+
+.status-banner.offline {
+  background: linear-gradient(135deg, #f8d7da, #f5c6cb); /* Soft red gradient */
+  color: #721c24;
+}
+
+.status-indicator {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  margin-right: 20px;
+  animation: breathe 1.5s infinite ease-in-out;
+}
+
+.status-indicator.online {
+  background-color: var(--secondary-color);
+}
+
+.status-indicator.offline {
+  background-color: var(--error-color);
+}
+
+@keyframes breathe {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.status-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.status-subtitle {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-top: 4px;
+}
+
+/*
+  ==============================================
+  4. Stats Grid (The "Wow" Metrics)
+  ==============================================
+*/
+.driver-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.driver-metric-card {
+  border-radius: 15px;
+  box-shadow: var(--shadow-subtle);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease;
+  overflow: hidden;
+  border-top: 5px solid transparent;
+}
+
+.driver-metric-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-medium);
+}
+
+.driver-metric-card:nth-child(1) { border-top-color: var(--primary-color); }
+.driver-metric-card:nth-child(2) { border-top-color: var(--secondary-color); }
+.driver-metric-card:nth-child(3) { border-top-color: var(--accent-color); }
+.driver-metric-card:nth-child(4) { border-top-color: var(--info-color); } /* Assuming info color exists or use a new one */
+
+
+.driver-metric-value {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--primary-color);
+  line-height: 1.2;
+}
+
+.driver-metric-card:nth-child(2) .driver-metric-value { color: var(--secondary-color); }
+.driver-metric-card:nth-child(3) .driver-metric-value { color: var(--accent-color); }
+
+.driver-metric-label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.driver-stat-icon {
+  color: var(--primary-color);
+  background-color: rgba(0, 123, 255, 0.1); /* Light background for icon */
+  padding: 10px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+/*
+  ==============================================
+  5. Main Content Grid
+  ==============================================
+*/
+.driver-content-grid {
+  display: grid;
+  grid-template-columns: 2.5fr 1fr; /* Larger main column, smaller sidebar */
+  gap: 30px;
+  align-items: flex-start; /* Important for alignment */
+}
+
+/*
+  ==============================================
+  6. Cards and Component Styles
+  ==============================================
+*/
+.driver-dashboard-card {
+  border-radius: 15px;
+  box-shadow: var(--shadow-medium);
+  margin-bottom: 25px;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.driver-card-header {
+  background-color: #f1f3f5; /* Clean, light header */
+  padding: 18px 25px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  font-size: 1.15rem;
+}
+
+.driver-card-content {
+  padding: 25px !important;
+}
+
+/* Profile Card Specifics */
+.profile-avatar {
+  background-color: var(--primary-color) !important;
+  width: 70px !important;
+  height: 70px !important;
+  box-shadow: var(--shadow-subtle);
+}
+
+/* List Items (Recent Rides) */
+.MuiListItem-root {
+  transition: background-color 0.2s ease;
+  border-radius: 8px;
+  margin: 5px 0;
+}
+.MuiListItem-root:hover {
+  background-color: #f1f3f5;
+}
+
+.MuiListItemText-primary {
+  font-weight: 700 !important;
+  color: var(--text-primary);
+}
+
+/* Ride Request Card (Actionable) */
+.ride-request-card {
+  border: 3px solid var(--accent-color);
+  background: linear-gradient(45deg, #fff8e1, #ffecb3); /* Eye-catching gradient */
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(255, 193, 7, 0.2);
+  animation: border-flash 2s infinite alternate;
+}
+
+@keyframes border-flash {
+  from { border-color: var(--accent-color); }
+  to { border-color: rgba(255, 193, 7, 0.6); }
+}
+
+.ride-request-icon {
+  font-size: 2rem;
+  color: var(--accent-color);
+  animation: wobble 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes wobble {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+
+.ride-request-title {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--text-primary);
+}
+
+.ride-detail-value {
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.ride-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.ride-accept-btn {
+  flex-grow: 1;
+  background-color: var(--secondary-color) !important;
+  color: white !important;
+  font-weight: 700 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 8px rgba(40, 167, 69, 0.4) !important;
+  transition: all 0.3s ease !important;
+}
+
+.ride-accept-btn:hover {
+  transform: translateY(-2px);
+  background-color: #1e7e34 !important;
+}
+
+.ride-reject-btn {
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+}
+
+/* Current Ride Action Button */
+.MuiButton-containedSuccess {
+  font-weight: 700 !important;
+  background-color: var(--secondary-color) !important;
+}
+
+/*
+  ==============================================
+  7. Responsive Design
+  ==============================================
+*/
+@media (max-width: 992px) {
+  /* Tablet/Smaller Desktop */
+  .driver-content-grid {
+    grid-template-columns: 1fr; /* Stack main and sidebar */
+  }
+
+  .driver-stats-grid {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 576px) {
+  /* Mobile */
+  .driver-metric-value {
+    font-size: 2rem;
+  }
+
+  .driver-metric-label {
+    font-size: 0.75rem;
+  }
+
+  .status-banner {
+    padding: 15px;
+  }
+
+  .status-text {
+    font-size: 1.2rem;
+  }
+
+  .status-subtitle {
+    font-size: 0.85rem;
+  }
+  
+  .ride-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
