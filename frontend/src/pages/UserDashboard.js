@@ -236,6 +236,10 @@ function UserDashboard({ onLogout }) {
   };
 
   const handleOpenFeedback = (ride) => {
+    if (!ride.driverId) {
+      setAlert({ show: true, message: 'Cannot submit feedback for this ride - no driver was assigned', severity: 'error' });
+      return;
+    }
     setSelectedRide(ride);
     setFeedbackDialog(true);
   };
